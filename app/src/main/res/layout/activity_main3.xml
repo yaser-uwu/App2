@@ -5,13 +5,15 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity3">
+    tools:context=".MainActivity3"
+    tools:theme="@style/Theme.App1">
 
     <ImageView
-        android:id="@+id/imageView4"
+        android:id="@+id/ivLogo"
         android:layout_width="109dp"
         android:layout_height="86dp"
         android:layout_marginTop="16dp"
+        android:contentDescription="Logo"
         android:tint="#FF9800"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -19,7 +21,7 @@
         app:srcCompat="@drawable/logouser" />
 
     <TextView
-        android:id="@+id/textView2"
+        android:id="@+id/txvtitulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
@@ -28,11 +30,12 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView4" />
+        app:layout_constraintTop_toBottomOf="@+id/ivLogo" />
 
     <ScrollView
         android:layout_width="0dp"
-        android:layout_height="500dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
         android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="8dp"
@@ -40,21 +43,23 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView2">
-
+        app:layout_constraintTop_toBottomOf="@+id/txvtitulo">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilnombres"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:startIconDrawable="@drawable/logouser">
+                app:startIconDrawable="@drawable/ic_text">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/tienombres"
@@ -62,21 +67,163 @@
                     android:layout_height="wrap_content"
                     android:hint="Nombres" />
             </com.google.android.material.textfield.TextInputLayout>
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilapellido"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="@id/tilnombres"
                 app:layout_constraintStart_toStartOf="@id/tilnombres"
-                app:layout_constraintTop_toTopOf="@id/tilnombres"
-                app:startIconDrawable="@drawable/logouser">
+                app:layout_constraintTop_toBottomOf="@id/tilnombres"
+                app:startIconDrawable="@drawable/ic_text">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/tieapellido"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Apellido" />
+                    android:hint="Apellidos" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilcorreo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="@id/tilnombres"
+                app:layout_constraintStart_toStartOf="@id/tilnombres"
+                app:layout_constraintTop_toBottomOf="@id/tilapellido"
+                app:startIconDrawable="@drawable/mail">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/tiecorreo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Correo electrónico"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tiltelefono"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="@id/tilnombres"
+                app:layout_constraintStart_toStartOf="@id/tilnombres"
+                app:layout_constraintTop_toBottomOf="@id/tilcorreo"
+                app:startIconDrawable="@drawable/ic_phone">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/tietelefono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Teléfono móvil"
+                    android:inputType="phone"
+                    android:maxLength="10" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilfechanacimiento"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="@id/tilnombres"
+                app:layout_constraintStart_toStartOf="@id/tilnombres"
+                app:layout_constraintTop_toBottomOf="@id/tiltelefono"
+                app:startIconDrawable="@drawable/ic_calendar">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/tiefechanacimiento"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:hint="Fecha de nacimiento"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tiltipodocumento"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="@id/tilnombres"
+                app:layout_constraintStart_toStartOf="@id/tilnombres"
+                app:layout_constraintTop_toBottomOf="@id/tilfechanacimiento"
+                app:endIconMode="dropdown_menu"
+                app:startIconDrawable="@drawable/ic_identificacion">
+
+                <AutoCompleteTextView
+                    android:id="@+id/acttipodocumento"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Tipo de documento"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilnumerodocumento"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="@id/tilnombres"
+                app:layout_constraintStart_toStartOf="@id/tilnombres"
+                app:layout_constraintTop_toBottomOf="@id/tiltipodocumento"
+                app:startIconDrawable="@drawable/ic_identificacion">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/tienumerodocumento"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Número de documento"
+                    android:inputType="number"
+                    android:maxLength="10" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/txtgenero"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Género"
+                app:layout_constraintStart_toStartOf="@id/tilnombres"
+                app:layout_constraintTop_toBottomOf="@id/tilnumerodocumento" />
+
+            <RadioGroup
+                android:id="@+id/rggenero"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="@id/tilnombres"
+                app:layout_constraintStart_toStartOf="@id/tilnombres"
+                app:layout_constraintTop_toBottomOf="@id/txtgenero">
+
+                <RadioButton
+                    android:id="@+id/rbmasculino"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Masculino" />
+
+                <RadioButton
+                    android:id="@+id/rbfemenino"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Femenino" />
+
+                <RadioButton
+                    android:id="@+id/rbotro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Otro" />
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/btnguardarperfil"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="#673AB7"
+                android:text="Guardar perfil"
+                android:textColor="@android:color/white"
+                app:layout_constraintEnd_toEndOf="@id/tilnombres"
+                app:layout_constraintStart_toStartOf="@id/tilnombres"
+                app:layout_constraintTop_toBottomOf="@id/rggenero" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

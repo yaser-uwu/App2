@@ -13,7 +13,7 @@
         android:theme="@style/Theme.App1">
         <activity
             android:name=".MainActivity3"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".MainActivity2"
             android:exported="false" />
